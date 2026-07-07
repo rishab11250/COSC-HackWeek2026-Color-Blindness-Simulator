@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Vision Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <h1>Color Vision Simulator</h1>
+    <p class="sub">
+        See how images appear under different types of color blindness.
+    </p>
+
+    <!-- Upload -->
+    <div class="upload-area" id="uploadArea">
+        <input
+            type="file"
+            id="fileInput"
+            accept="image/*"
+        >
+
+        <div class="upload-content">
+            <span class="upload-icon">🖼️</span>
+            <span class="upload-text">
+                Click or drag an image here
+            </span>
+            <span class="upload-hint">
+                JPG • PNG • WEBP
+            </span>
+        </div>
+    </div>
+
+    <!-- Change Image -->
+    <div class="change-image hidden" id="changeImageWrapper">
+        <button id="changeImageBtn">
+            Upload Another Image
+        </button>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="controls">
+
+        <div class="mode-tabs" id="modeTabs">
+
+            <button class="mode-tab active" data-mode="original">
+                Original
+            </button>
+
+            <button class="mode-tab" data-mode="protanopia">
+                Protanopia
+            </button>
+
+            <button class="mode-tab" data-mode="deuteranopia">
+                Deuteranopia
+            </button>
+
+            <button class="mode-tab" data-mode="tritanopia">
+                Tritanopia
+            </button>
+
+            <button class="mode-tab" data-mode="achromatopsia">
+                Achromatopsia
+            </button>
+
+        </div>
+
+        <div class="view-controls">
+
+            <label class="toggle-label">
+
+                <input
+                    type="checkbox"
+                    id="splitView"
+                >
+
+                <span class="toggle-slider"></span>
+
+                <span class="toggle-text">
+                    Side-by-side View
+                </span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- Viewer -->
+    <div class="viewer" id="viewer">
+
+        <div
+            class="viewer-empty"
+            id="viewerEmpty"
+        >
+            <p>
+                Upload an image to begin.
+            </p>
+        </div>
+
+        <div
+            class="viewer-content hidden"
+            id="viewerContent"
+        >
+
+            <!-- Split View -->
+            <div
+                class="view-split hidden"
+                id="viewSplit"
+            >
+
+                <div class="split-panel">
+
+                    <span class="split-label">
+                        Original
+                    </span>
+
+                    <canvas id="originalCanvas"></canvas>
+
+                </div>
+
+                <div class="split-panel">
+
+                    <span
+                        class="split-label"
+                        id="simLabel"
+                    >
+                        Simulated
+                    </span>
+
+                    <canvas id="simCanvas"></canvas>
+
+                </div>
+
+            </div>
+
+            <!-- Single View -->
+            <div
+                class="view-single"
+                id="viewSingle"
+            >
+
+                <div class="single-label">
+                    Viewing:
+                    <span id="currentModeLabel">
+                        Original
+                    </span>
+                </div>
+
+                <canvas id="mainCanvas"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Information -->
+    <div class="info-box" id="infoBox">
+
+        <div class="info-header">
+
+            <span
+                class="info-title"
+                id="infoTitle"
+            >
+                Original Vision
+            </span>
+
+            <span
+                class="info-desc"
+                id="infoDesc"
+            >
+                Normal trichromatic vision with functioning
+                red, green and blue cones.
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
